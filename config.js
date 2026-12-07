@@ -1,2 +1,2 @@
 // Rohans Web App Store backend — deployed Google Apps Script Web App.
-window.ROHANS_STORE_API = "https://script.google.com/macros/s/AKfycbzFInA044ClzpNDSKT1USYhQQYvGz1QgMdNAmj0ZVJluBHrJcn9_gZyq5a-vqNaYkuzfg/exec";
+window.ROHANS_STORE_API = "https://script.google.com/macros/s/AKfycbzQu4L1F0_5y4x_MMYpkfAx9QPE6snpEzz4abhRhIJn51xucuutkW--J0o6bFxQQUmElg/exec";
