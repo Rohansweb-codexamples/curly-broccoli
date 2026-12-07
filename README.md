@@ -17,7 +17,7 @@ Public app catalogue, admin dashboard and Google Apps Script storage backend.
 6. Edit config.js in GitHub and set window.ROHANS_STORE_API to the /exec URL. Commit.
 7. Open admin.html on your GitHub Pages site and sign in with the generated password.
 
-The setup function creates a Google Sheet to store app records. Only Published apps appear on the public index page. Admin listing, editing and deletion require the generated password. Run resetAdminPassword() if you need a new password.
+The setup function creates a Google Sheet to store app records and seeds it with the existing Rohans Web projects (Games Hub, Christmas World, NatureRace, Three Seeds Resources, Sprout and Galaxy Explorer) on first setup. Only Published apps appear on the public index page. Admin listing, editing and deletion require the generated password. Run resetAdminPassword() if you need a new password.
 
 ## GitHub Pages
 Enable Pages in repository Settings, deploying from main / root.
