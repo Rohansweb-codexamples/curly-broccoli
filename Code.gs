@@ -4,6 +4,17 @@ function setup(){
  const p=PropertiesService.getScriptProperties();let id=p.getProperty(CFG.DB),ss=id?SpreadsheetApp.openById(id):SpreadsheetApp.create("Rohans Web App Store");
  p.setProperty(CFG.DB,ss.getId());let sh=ss.getSheetByName(CFG.SHEET)||ss.insertSheet(CFG.SHEET);
  if(sh.getLastRow()===0){sh.appendRow(["id","name","category","tagline","description","url","icon","image","featured","status","createdAt","updatedAt"]);sh.setFrozenRows(1);sh.getRange(1,1,1,12).setFontWeight("bold").setBackground("#ff792e");}
+ if(sh.getLastRow()===1){
+  const now=new Date().toISOString();
+  sh.getRange(2,1,6,12).setValues([
+   ["games-hub","Games Hub","Games","Your browser game collection","Explore a collection of browser games in the Rohans Web Games Hub.","https://gamehub.rohansweb.co.uk/","GH","",true,"published",now,now],
+   ["christmas-world","Christmas World","Games","A festive world to explore","Explore the Christmas calendar, village and festive activities.","https://home.rohansweb.co.uk/Xmas/","XW","",true,"published",now,now],
+   ["nature-race","NatureRace","Games","Race through the outdoors","A nature-themed racing game from Rohans Web.","https://home.rohansweb.co.uk/NatureRace/","NR","",false,"published",now,now],
+   ["three-seeds","Three Seeds Resources","Education","Resources for curious minds","Learning resources, topics and presentations.","https://3seeds.rohansweb.co.uk/","3S","",true,"published",now,now],
+   ["sprout","Sprout","Creative","Create and publish websites","Build and publish your own websites with Sprout.","https://home.rohansweb.co.uk/sprout/","SP","",false,"published",now,now],
+   ["galaxy-explorer","Galaxy Explorer","Games","Explore the galaxy","Travel through an interactive 3D galaxy.","https://home.rohansweb.co.uk/Galaxy-Explorer/index.html","GE","",false,"published",now,now]
+  ]);
+ }
  if(!p.getProperty(CFG.ADMIN)){let pw=Utilities.getUuid().replace(/-/g,"").slice(0,20);p.setProperty(CFG.ADMIN,pw);Logger.log("ADMIN PASSWORD: "+pw);}
  Logger.log("Database: "+ss.getUrl());Logger.log("Copy the ADMIN PASSWORD from this execution log.");
 }
