@@ -27,4 +27,4 @@ function remove_(id){if(!id)throw Error("Missing app ID");let sh=sheet_(),v=sh.g
 function sheet_(){let id=PropertiesService.getScriptProperties().getProperty(CFG.DB);if(!id)throw Error("Run setup() in Apps Script first");let ss=SpreadsheetApp.openById(id),sh=ss.getSheetByName(CFG.SHEET);if(!sh)throw Error("Apps sheet missing; run setup() again");return sh;}
 function auth_(key){let p=PropertiesService.getScriptProperties().getProperty(CFG.ADMIN);if(!p)throw Error("Run setup() first");if(!key||String(key)!==p)throw Error("Incorrect admin password");}
 function clean_(v,n){return String(v==null?"":v).replace(/[<>]/g,"").trim().slice(0,n);}
-function safe_(v){v=String(v||"").trim();return /^https?:\/\/[^\s]+$/i.test(v)?v:"";}
+function safe_(v){v=String(v||"").trim();if(v.indexOf("https://")!==0&&v.indexOf("http://")!==0)return "";for(let i=0;i<v.length;i++){if(v.charCodeAt(i)<=32)return "";}return v;}
