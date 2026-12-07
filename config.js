@@ -1,2 +1,2 @@
-// Set this to the deployed Google Apps Script Web App URL ending in /exec.
-window.ROHANS_STORE_API = "";
+// Rohans Web App Store backend — deployed Google Apps Script Web App.
+window.ROHANS_STORE_API = "https://script.google.com/macros/s/AKfycbzFInA044ClzpNDSKT1USYhQQYvGz1QgMdNAmj0ZVJluBHrJcn9_gZyq5a-vqNaYkuzfg/exec";
